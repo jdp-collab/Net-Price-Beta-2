@@ -8,7 +8,8 @@
     <style>
         :root { 
             --ucd-blue: #003366; 
-            --ucd-gold: #F2A900; 
+            --ucd-gold: #F2A900;
+            --ucd-gold-text: #805600; 
             --ucd-light-blue: #e9f2fa;
         }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
@@ -20,8 +21,9 @@
         .header-banner { text-align: center; margin-bottom: 25px; }
         .header-banner img { max-height: 90px; margin-bottom: 15px; }
         .header-banner h1 { margin: 0; line-height: 1.2; }
-        .header-subtitle { color: var(--ucd-gold); display: block; font-size: 0.75em; margin-top: 5px; }
+        .header-subtitle { color: var(--ucd-gold-text); display: block; font-size: 0.75em; margin-top: 5px; }
         
+        .intro-text h2 { margin-top: 0; font-size: 1.25em; }
         .intro-text { background: var(--ucd-light-blue); padding: 20px; border-left: 4px solid var(--ucd-blue); margin-bottom: 30px; font-size: 0.95em; }
         .btn-primary { background: var(--ucd-blue); color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-size: 15px; text-decoration: none; display: inline-block; font-weight: bold; margin-top: 15px; }
         .btn-primary:hover { background: #002244; }
@@ -35,13 +37,15 @@
 
         /* Sidebar Styling */
         .left-panel { background: #f8fbff; padding: 25px; border-radius: 8px; border: 1px solid #d0e1f9; }
-        .left-panel h3 { margin-top: 0; font-size: 1.2em; border-bottom: 2px solid var(--ucd-blue); padding-bottom: 10px; margin-bottom: 20px; }
+        .left-panel h2 { margin-top: 0; font-size: 1.2em; border-bottom: 2px solid var(--ucd-blue); padding-bottom: 10px; margin-bottom: 20px; }
         
         .form-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
         .form-group { margin-bottom: 5px; }
         .form-group.full-width { grid-column: 1 / -1; }
         label { display: block; font-weight: bold; margin-bottom: 5px; color: #444; font-size: 0.95em; }
         input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 1em; }
+        .input-error { display: block; margin-top: 5px; color: #a12121; font-weight: bold; }
+        .input-error[hidden] { display: none; }
         .info-text { font-size: 0.85em; color: #666; margin-top: 6px; display: block; line-height: 1.4; }
         .info-text a { color: var(--ucd-blue); text-decoration: none; font-weight: bold; }
         .section-guidance { margin: -4px 0 16px; color: #3f4c58; font-size: 0.92em; line-height: 1.55; }
@@ -56,25 +60,38 @@
         .data-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; background: white; font-size: 0.95em; }
         .data-table th, .data-table td { padding: 12px; border: 1px solid #ddd; text-align: right; width: 20%; vertical-align: middle; }
         .data-table th:first-child, .data-table td:first-child { text-align: left; width: 40%; }
-        .data-table th { background: var(--ucd-blue); color: white; }
+        .data-table thead th { background: var(--ucd-blue); color: white; }
+        .data-table tbody th { background: white; color: #333; font-weight: normal; }
+        .data-table .subtotal-row th { background: #f9f9f9; font-weight: bold; }
+        .data-table .total-row th { background: var(--ucd-blue); color: var(--ucd-gold); font-weight: bold; }
+        .data-table .section-header th { background: var(--ucd-light-blue); color: var(--ucd-blue); font-weight: bold; text-align: left; }
+        .table-scroll { max-width: 100%; overflow-x: auto; }
+        .table-scroll:focus { outline: 3px solid var(--ucd-blue); outline-offset: 2px; }
+        .data-table { min-width: 600px; }
+        .aid-table { min-width: 500px; }
+        :focus-visible { outline: 3px solid #805600; outline-offset: 3px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         
         .section-header td { background: var(--ucd-light-blue); color: var(--ucd-blue); font-weight: bold; text-align: left !important; }
         .subtotal-row td { background: #f9f9f9; font-weight: bold; }
         .total-row td { background: var(--ucd-blue); color: var(--ucd-gold); font-size: 1.15em; font-weight: bold; }
         
         .deduction { color: #d32f2f; }
-        .cur-sub { font-size: 0.85em; color: #777; line-height: 1.2; display: block; margin-top: 2px; }
+        .cur-sub { font-size: 0.85em; color: #595959; line-height: 1.2; display: block; margin-top: 2px; }
         .total-row .cur-sub { color: #fff; font-weight: normal; }
         
         .print-btn { background: var(--ucd-gold); color: #000; border: none; padding: 12px 25px; font-size: 16px; cursor: pointer; border-radius: 4px; font-weight: bold; display: flex; justify-content: center; width: 100%; margin-top: 20px; }
         .print-btn:hover { background: #d99700; }
         
         /* Modal Styles */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,40,80,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-        .modal-content { background: white; padding: 30px; max-width: 650px; border-radius: 8px; max-height: 90vh; overflow-y: auto; font-size: 0.9em; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,40,80,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; box-sizing: border-box; }
+        .modal-content { background: white; padding: 30px; width: min(650px, calc(100vw - 32px)); box-sizing: border-box; border-radius: 8px; max-height: 90vh; overflow-y: auto; font-size: 0.9em; }
         .modal-content h2 { margin-top: 0; }
         .modal-btn { background: var(--ucd-blue); color: white; border: none; padding: 12px 25px; cursor: pointer; border-radius: 4px; margin-top: 20px; font-size: 16px; width: 100%; font-weight: bold; }
         .modal-btn:hover { background: #002244; }
+        .important-notes { border-top: 2px solid #d0e1f9; padding-top: 16px; margin-top: 24px; font-size: 0.9em; line-height: 1.55; }
+        .important-notes p { margin: 0 0 14px; }
+        .important-notes p:last-child { margin-bottom: 0; }
         
         .print-disclaimer { display: none; }
 
@@ -88,10 +105,12 @@
             .no-print { display: none !important; }
             .main-layout { display: block; } 
             .print-disclaimer.active { display: block !important; margin-top: 30px; font-size: 0.85em; color: #333; border-top: 2px solid #ccc; padding-top: 15px; page-break-inside: avoid; }
-            .data-table th { color: black; background: #eee; -webkit-print-color-adjust: exact; }
-            .total-row td { background: #ddd; color: black; -webkit-print-color-adjust: exact; }
+            .table-scroll { overflow: visible; }
+            .data-table { min-width: 0; }
+            .data-table thead th { color: black; background: #eee; -webkit-print-color-adjust: exact; }
+            .total-row td, .data-table .total-row th { background: #ddd; color: black; -webkit-print-color-adjust: exact; }
             .total-row .cur-sub { color: #333; }
-            .section-header td { background: #f0f0f0; color: black; -webkit-print-color-adjust: exact; }
+            .section-header td, .data-table .section-header th { background: #f0f0f0; color: black; -webkit-print-color-adjust: exact; }
             table { page-break-inside: auto; }
             tr { page-break-inside: avoid; page-break-after: auto; }
             
@@ -104,36 +123,38 @@
 
     <!-- Disclaimer Modal -->
     <div class="modal-overlay" id="disclaimerModal">
-        <div class="modal-content">
-            <h2>Important Information</h2>
-            <p>This tool will provide general estimates of potential costs and financing options. It provides indicative cost information for students starting in September 2027 only and information is subject to change.</p>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+            <h2 id="dialogTitle" tabindex="-1">Important Information</h2>
+            <p>This tool will provide general estimates of potential costs and financing options. It provides indicative cost information for eligible students starting in September 2027 only and information is subject to change.</p>
             <p><strong>Information for US Federal Aid Eligible Applicants:</strong><br>
-            US Federal financial aid programs require you to be a U.S. citizen, U.S. national (including natives of American Samoa or Swain's Island), or permanent resident of the U.S. Other students are not eligible for US federal financial aid programmes and should not reference US Federal Aid information, which is presented for informational purposes for eligible students only.</p>
+            US Federal financial aid programs require you to be a U.S. citizen, U.S. national (including natives of American Samoa or Swain's Island), or permanent resident of the U.S. Other Students who do not fall within these categories are not eligible for US federal financial aid programmes and should not reference or consult US Federal Aid information, which is presented for informational purposes for eligible students only.</p>
             <p>You are NOT applying for financial aid when you complete this Calculator. To apply for financial aid, you should file the Free Application for Federal Student Aid (FAFSA) and follow the instructions found on UCD's US Federal Aid page.</p>
-            <p>Financial aid estimates are based on full-time enrolment and do not include private scholarships from outside donors. Also, students using federal and/or state military benefits may have aid adjustments not captured in this estimate.</p>
+            <p>Financial aid estimates are based on full-time enrolment and do not include private scholarships from outside donors. In addition, students using federal and/or state military benefits may have aid adjustments not captured in this estimate.</p>
             <p>The information you provide and the estimated results you receive will not be stored by University College Dublin. You should print the results if you wish to retain a record.</p>
-            <p>⚠️ <strong>Please note:</strong> The estimate generated by the calculator is for informational purposes only. It does not represent a final determination, or actual offer, of financial assistance. It is not binding and may not reflect all recent updates to US federal loan programmes.</p>
+            <p><span aria-hidden="true">⚠️</span> <strong>Please note:</strong> The estimate generated by the calculator is only indicative and is for informational purposes only. It does not represent a final determination, or actual offer, of financial assistance. It is not binding and may not reflect all recent updates to US federal loan programmes. Actual eligibility and award amounts depend on verified information submitted through the FAFSA, academic enrolment status, and annual US federal funding regulations.</p>
+            <p><span aria-hidden="true">⚠️</span> <strong>No Financial Advice:</strong> UCD is an educational institution and is not regulated by the Central Bank of Ireland or US financial authorities to provide personal financial or borrowing advice. Students are strongly encouraged to borrow only what is necessary and to consult a qualified independent financial advisor before taking on student debt.</p>
+            <p><span aria-hidden="true">⚠️</span> <strong>Limitation of Liability:</strong> UCD provides this Net Price Calculator &quot;as is&quot; for general planning only and makes no warranties as to its accuracy or completeness. To the fullest extent permitted by law, UCD accepts no liability for any financial loss, loan shortfall, currency fluctuation impact, or expense arising from your use of or reliance on these estimates.</p>
             <button class="modal-btn" onclick="closeModal()">I Understand & Agree</button>
         </div>
     </div>
 
-    <div class="container">
+    <main class="container" id="mainContent">
         <div class="header-banner no-print">
             <img src="UCDlogo.png" alt="University College Dublin Logo">
             <h1>University College Dublin<br><span class="header-subtitle">Net Price Calculator</span></h1>
         </div>
         
         <div class="intro-text no-print">
-            <strong>How to Use This Calculator</strong><br>
-            This Calculator is designed for informational and planning purposes for full degree undergraduate and graduate taught Non-EU Fee Eligible students only. <br><br>
+            <h2 id="howToHeading" tabindex="-1">How to Use This Calculator</h2>
+            This Calculator is designed for informational and planning purposes for full degree undergraduate and graduate taught Non-EU Fee Eligible students who are US citizens, US nationals or permanent residents of the US only.<br><br>
             The figures provided are indicative. Estimates are based on information currently available for students starting in September 2027 and are subject to change due to changes in living costs, exchange rates, U.S. federal regulations, University policies, or other factors.<br><br>
             Students seeking to apply for U.S. Federal Student Aid must submit a Free Application for Federal Student Aid (FAFSA) to receive information regarding the federal loan eligibility.<br><br>
             If you have questions about the information provided in this calculator, studying at UCD, financing your studies, or next steps please reach out:<br>
             <a href="https://www.ucd.ie/global/enquire/" target="_blank" class="btn-primary">Enquire Here</a>
         </div>
 
-        <div id="fallbackWarning" class="fallback-warning">
-            ⚠️ <strong>Warning:</strong> Live exchange rates are currently unavailable. The calculator is using static historical estimates. Please confirm current exchange rates independently.
+        <div id="fallbackWarning" class="fallback-warning" role="alert">
+            <span aria-hidden="true">⚠️</span> <strong>Warning:</strong> Live exchange rates are currently unavailable. The calculator is using static historical estimates. Please confirm current exchange rates independently.
         </div>
 
         <!-- Start of 2-Column Layout -->
@@ -141,22 +162,24 @@
             
             <!-- Left Panel: Controls -->
             <div class="left-panel no-print">
-                <h3>Customize Your Estimate</h3>
+                <h2>Customize Your Estimate</h2>
                 <form id="calculatorForm" class="form-grid">
                     
                     <div class="form-group full-width">
-                        <label>Annual Tuition Fee (€)</label>
-                        <input type="number" id="tuition" value="25000" min="0">
-                        <span class="info-text">Find the relevant annual tuition fee for your course on <a href="https://www.ucd.ie/students/fees/noneucoursefees/" target="_blank">UCD's Non-EU Course Fees page</a>, then enter that amount above in euro (€).</span>
+                        <label for="tuition">Annual Tuition Fee (€)</label>
+                        <input type="number" id="tuition" value="25000" min="0" step="any" aria-describedby="tuitionHelp tuitionError">
+                        <span class="input-error" id="tuitionError" hidden></span>
+                        <span class="info-text" id="tuitionHelp">Find the relevant annual tuition fee for your course on <a href="https://www.ucd.ie/students/fees/noneucoursefees/" target="_blank">UCD's Non-EU Course Fees page</a>, then enter that amount above in euro (€).</span>
                     </div>
 
                     <div class="form-group full-width">
-                        <label>Scholarships Awarded (€)</label>
-                        <input type="number" id="scholarships" value="0" min="0" placeholder="Total UCD + External Scholarships">
+                        <label for="scholarships">Scholarships Awarded (€)</label>
+                        <input type="number" id="scholarships" value="0" min="0" step="any" placeholder="Total UCD + External Scholarships" aria-describedby="scholarshipsError">
+                        <span class="input-error" id="scholarshipsError" hidden></span>
                     </div>
 
                     <div class="form-group full-width">
-                        <label>Level of Study</label>
+                        <label for="studyLevel">Level of Study</label>
                         <select id="studyLevel">
                             <option value="ug">Undergraduate (9-month academic year)</option>
                             <option value="grad">Graduate (12-month academic year)</option>
@@ -164,7 +187,7 @@
                     </div>
 
                     <div class="form-group full-width">
-                        <label>Citizenship Status</label>
+                        <label for="citizenship">Citizenship Status</label>
                         <select id="citizenship">
                             <option value="other">Other Citizen</option>
                             <option value="us">US Citizen / National / Resident</option>
@@ -172,25 +195,25 @@
                     </div>
 
                     <div class="form-group full-width" id="dependencyGroup" style="display: none;">
-                        <label>FAFSA Dependency Status</label>
-                        <select id="dependency">
+                        <label for="dependency">FAFSA Dependency Status</label>
+                        <select id="dependency" aria-describedby="dependencyHelp">
                             <option value="dependent">Dependent Student</option>
                             <option value="independent">Independent Student</option>
                         </select>
-                        <span class="info-text">Refer to <a href="https://studentaid.gov/apply-for-aid/fafsa/filling-out/dependency" target="_blank">StudentAid.gov</a> for more information on dependency status.</span>
+                        <span class="info-text" id="dependencyHelp">Refer to <a href="https://studentaid.gov/apply-for-aid/fafsa/filling-out/dependency" target="_blank">StudentAid.gov</a> for more information on dependency status.</span>
                     </div>
 
                     <div class="form-group full-width" id="veterinaryGroup" style="display: none;">
                         <label for="veterinaryMedicine">Are you planning to study Veterinary Medicine (Graduate Entry)?</label>
-                        <select id="veterinaryMedicine">
+                        <select id="veterinaryMedicine" aria-describedby="veterinaryHelp">
                             <option value="no">No</option>
                             <option value="yes">Yes</option>
                         </select>
-                        <span class="info-text">Select Yes only for UCD's Graduate Entry Veterinary Medicine programme. The calculator will use the federal professional-programme loan limit.</span>
+                        <span class="info-text" id="veterinaryHelp">Select Yes only for UCD's Graduate Entry Veterinary Medicine programme. The calculator will use the federal professional-programme loan limit.</span>
                     </div>
 
                     <div class="form-group full-width">
-                        <label>Preferred Currency Display</label>
+                        <label for="currency">Preferred Currency Display</label>
                         <select id="currency">
                             <option value="EUR">Euro (EUR)</option>
                             <option value="USD">US Dollar (USD)</option>
@@ -214,23 +237,26 @@
             
             <!-- Right Panel: Results -->
             <div class="results-panel">
+                <div id="updateStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
                 <div id="exchangeRateDisplay" class="exchange-rate"></div>
                 
                 <div id="resultsSection">
-                    <h2>1. Estimated Living Costs Breakdown</h2>
+                    <h2 id="livingCostsHeading">1. Estimated Living Costs Breakdown</h2>
+                    <div class="table-scroll" role="region" aria-labelledby="livingCostsHeading" tabindex="0">
                     <table class="data-table" style="margin-bottom: 10px;">
                         <thead>
                             <tr>
-                                <th>Expense Item</th>
-                                <th>Low</th>
-                                <th>Median</th>
-                                <th>High</th>
+                                <th scope="col">Expense Item</th>
+                                <th scope="col">Low</th>
+                                <th scope="col">Median</th>
+                                <th scope="col">High</th>
                             </tr>
                         </thead>
                         <tbody id="monthly-expenses-body">
                             <!-- Populated by JS -->
                         </tbody>
                     </table>
+                    </div>
                     
                     <div style="font-size: 0.85em; color: #555; margin-bottom: 30px;">
                         <p style="margin-top:0;">UCD Global expects that the costs incurred by most students align more closely with the median costs noted above however, students are advised to budget according to their own individual needs and lifestyle.</p>
@@ -238,35 +264,39 @@
                         <p style="margin-bottom:0;"><em>Estimates last updated April 2026</em></p>
                     </div>
 
-                    <h2>2. Total Cost of Attendance Summary</h2>
+                    <h2 id="attendanceHeading">2. Total Cost of Attendance Summary</h2>
+                    <div class="table-scroll" role="region" aria-labelledby="attendanceHeading" tabindex="0">
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>Summary Category</th>
-                                <th>Low</th>
-                                <th>Median</th>
-                                <th>High</th>
+                                <th scope="col">Summary Category</th>
+                                <th scope="col">Low</th>
+                                <th scope="col">Median</th>
+                                <th scope="col">High</th>
                             </tr>
                         </thead>
                         <tbody id="annual-summary-body">
                             <!-- Populated by JS -->
                         </tbody>
                     </table>
+                    </div>
                     
                     <div id="usAidSection" style="display:none; background: #e9f2fa; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid var(--ucd-blue);">
-                        <h3 style="margin-top:0;">US Federal Loan Eligibility Estimates</h3>
+                        <h3 id="aidHeading" style="margin-top:0;">US Federal Loan Eligibility Estimates</h3>
                         <p class="section-guidance">This section provides general guidance on potential US Federal Loan options as you have indicated you are a US Citizen / National / Resident. The information below does not represent a final determination, or actual offer, of financial assistance. It is not binding and may not reflect all recent updates to US federal loan programmes. Refer to <a href="https://studentaid.gov/apply-for-aid/fafsa/filling-out/dependency" target="_blank" rel="noopener noreferrer">StudentAid.gov</a> for more information.</p>
-                        <table class="data-table" style="margin-bottom: 15px;">
+                        <div class="table-scroll" role="region" aria-labelledby="aidHeading" tabindex="0">
+                    <table class="data-table aid-table" style="margin-bottom: 15px;">
                             <thead>
                                 <tr>
-                                    <th>Loan Type</th>
-                                    <th style="text-align: right;">Estimated Maximum Annual Eligibility</th>
+                                    <th scope="col">Loan Type</th>
+                                    <th scope="col" style="text-align: right;">Estimated Maximum Annual Eligibility</th>
                                 </tr>
                             </thead>
                             <tbody id="usAidTableBody">
                                 <!-- Populated by JS -->
                             </tbody>
                         </table>
+                        </div>
                         <div style="font-size: 0.85em; color: #555; background: rgba(255,255,255,0.8); padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
                             <strong>Estimate only:</strong> Specific federal loan eligibility depends on FAFSA information, programme and enrollment eligibility, dependency status, other financial assistance, applicable federal requirements, and UCD review. Confirmed eligibility will be communicated in the official Cost of Attendance document generated by UCD after receipt of the student's FAFSA information.<br><br>
                             <strong>UCD Federal School Code: G10188</strong>
@@ -278,6 +308,13 @@
             
         </div>
         <!-- End of 2-Column Layout -->
+
+        <section class="important-notes" aria-labelledby="importantNotesHeading">
+            <h2 id="importantNotesHeading">Important calculator notes</h2>
+            <p><span aria-hidden="true">⚠️</span> <strong>Please note:</strong> The estimate generated by the calculator is only indicative and is for informational purposes only. It does not represent a final determination, or actual offer, of financial assistance. It is not binding and may not reflect all recent updates to US federal loan programmes. Actual eligibility and award amounts depend on verified information submitted through the FAFSA, academic enrolment status, and annual US federal funding regulations.</p>
+            <p><span aria-hidden="true">⚠️</span> <strong>No Financial Advice:</strong> UCD is an educational institution and is not regulated by the Central Bank of Ireland or US financial authorities to provide personal financial or borrowing advice. Students are strongly encouraged to borrow only what is necessary and to consult a qualified independent financial advisor before taking on student debt.</p>
+            <p><span aria-hidden="true">⚠️</span> <strong>Limitation of Liability:</strong> UCD provides this Net Price Calculator &quot;as is&quot; for general planning only and makes no warranties as to its accuracy or completeness. To the fullest extent permitted by law, UCD accepts no liability for any financial loss, loan shortfall, currency fluctuation impact, or expense arising from your use of or reliance on these estimates.</p>
+        </section>
 
         <!-- US Citizen Print Disclaimer -->
         <div id="printDisclaimerUS" class="print-disclaimer">
@@ -293,7 +330,7 @@
         </div>
 
         <button class="print-btn no-print" onclick="window.print()">Print Your Results</button>
-    </div>
+    </main>
 
     <script>
         // ==========================================
@@ -406,7 +443,23 @@
 
         function closeModal() {
             document.getElementById('disclaimerModal').style.display = 'none';
+            document.getElementById('mainContent').inert = false;
+            document.getElementById('howToHeading').focus();
         }
+
+        const dialog = document.querySelector('#disclaimerModal [role="dialog"]');
+        document.getElementById('mainContent').inert = true;
+        document.getElementById('dialogTitle').focus();
+        dialog.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeModal();
+            } else if (event.key === 'Tab') {
+                // The acknowledgment button is the only tabbable control in this dialog.
+                event.preventDefault();
+                dialog.querySelector('.modal-btn').focus();
+            }
+        });
 
         function formatCurrency(amountEUR, rate, currencyCode, isDeduction = false) {
             const format = (amt, code) => new Intl.NumberFormat('en-IE', { 
@@ -436,8 +489,8 @@
             const currency = document.getElementById('currency').value;
             const rate = exchangeRates[currency] || 1;
             
-            const tuition = parseFloat(document.getElementById('tuition').value) || 0;
-            const scholarships = parseFloat(document.getElementById('scholarships').value) || 0;
+            const tuition = Math.max(0, parseFloat(document.getElementById('tuition').value) || 0);
+            const scholarships = Math.max(0, parseFloat(document.getElementById('scholarships').value) || 0);
             const months = isUG ? 9 : 12;
 
             // Toggle US-aid-specific fields. Professional students do not use undergraduate dependency limits.
@@ -484,7 +537,7 @@
                 totHigh += costs.high;
                 
                 monthlyTbody.innerHTML += `<tr>
-                    <td>${item}</td>
+                    <th scope="row">${item}</th>
                     <td>${formatCurrency(costs.low, rate, currency)}</td>
                     <td>${formatCurrency(costs.median, rate, currency)}</td>
                     <td>${formatCurrency(costs.high, rate, currency)}</td>
@@ -493,14 +546,14 @@
 
             monthlyTbody.innerHTML += `
                 <tr class="subtotal-row">
-                    <td>Total Monthly Living Costs</td>
+                    <th scope="row">Total Monthly Living Costs</th>
                     <td>${formatCurrency(totLow, rate, currency)}</td>
                     <td>${formatCurrency(totMed, rate, currency)}</td>
                     <td>${formatCurrency(totHigh, rate, currency)}</td>
                 </tr>
                 <tr class="section-header"><td colspan="4">Annual Translation</td></tr>
                 <tr>
-                    <td>Living Costs for ${months} Months</td>
+                    <th scope="row">Living Costs for ${months} Months</th>
                     <td>${formatCurrency(totLow * months, rate, currency)}</td>
                     <td>${formatCurrency(totMed * months, rate, currency)}</td>
                     <td>${formatCurrency(totHigh * months, rate, currency)}</td>
@@ -512,7 +565,7 @@
             for (const [item, cost] of Object.entries(CONFIG.oneTimeCostsBreakdown)) {
                 oneTimeTotal += cost;
                 monthlyTbody.innerHTML += `<tr>
-                    <td>${item}</td>
+                    <th scope="row">${item}</th>
                     <td>${formatCurrency(cost, rate, currency)}</td>
                     <td>${formatCurrency(cost, rate, currency)}</td>
                     <td>${formatCurrency(cost, rate, currency)}</td>
@@ -521,7 +574,7 @@
 
             monthlyTbody.innerHTML += `
                 <tr class="subtotal-row" style="background:#e9f2fa;">
-                    <td>Total Annual Living Costs <br><span style="font-size: 0.85em; font-weight: normal; color: #555;">(Monthly × ${months} + One-Time)</span></td>
+                    <th scope="row">Total Annual Living Costs <br><span style="font-size: 0.85em; font-weight: normal; color: #555;">(Monthly × ${months} + One-Time)</span></th>
                     <td>${formatCurrency((totLow * months) + oneTimeTotal, rate, currency)}</td>
                     <td>${formatCurrency((totMed * months) + oneTimeTotal, rate, currency)}</td>
                     <td>${formatCurrency((totHigh * months) + oneTimeTotal, rate, currency)}</td>
@@ -568,36 +621,36 @@
             const annTbody = document.getElementById('annual-summary-body');
             annTbody.innerHTML = `
                 <tr>
-                    <td>Annual Tuition Fee</td>
+                    <th scope="row">Annual Tuition Fee</th>
                     <td colspan="3" style="text-align: center;">${formatCurrency(tuition, rate, currency)}</td>
                 </tr>
                 <tr>
-                    <td>Total Annual Living Costs</td>
+                    <th scope="row">Total Annual Living Costs</th>
                     <td>${formatCurrency(annLow, rate, currency)}</td>
                     <td>${formatCurrency(annMed, rate, currency)}</td>
                     <td>${formatCurrency(annHigh, rate, currency)}</td>
                 </tr>
                 <tr class="subtotal-row">
-                    <td>Total Estimated Cost of Attendance</td>
+                    <th scope="row">Total Estimated Cost of Attendance</th>
                     <td>${formatCurrency(coaLow, rate, currency)}</td>
                     <td>${formatCurrency(coaMed, rate, currency)}</td>
                     <td>${formatCurrency(coaHigh, rate, currency)}</td>
                 </tr>
                 <tr>
-                    <td>Less: Scholarships</td>
+                    <th scope="row">Less: Scholarships</th>
                     <td class="deduction">${formatCurrency(scholarships, rate, currency, true)}</td>
                     <td class="deduction">${formatCurrency(scholarships, rate, currency, true)}</td>
                     <td class="deduction">${formatCurrency(scholarships, rate, currency, true)}</td>
                 </tr>
                 ${isUS ? `
                 <tr>
-                    <td>Less: Estimated Federal Aid<br><span class="info-text" style="margin:0;">(Based on current regulations)</span></td>
+                    <th scope="row">Less: Estimated Federal Aid<br><span class="info-text" style="margin:0;">(Based on current regulations)</span></th>
                     <td class="deduction">${formatCurrency(aidLow, rate, currency, true)}</td>
                     <td class="deduction">${formatCurrency(aidMed, rate, currency, true)}</td>
                     <td class="deduction">${formatCurrency(aidHigh, rate, currency, true)}</td>
                 </tr>` : ''}
                 <tr class="total-row">
-                    <td>Remaining Costs to be Covered</td>
+                    <th scope="row">Remaining Costs to be Covered</th>
                     <td>${formatCurrency(Math.max(0, remLow), rate, currency)}</td>
                     <td>${formatCurrency(Math.max(0, remMed), rate, currency)}</td>
                     <td>${formatCurrency(Math.max(0, remHigh), rate, currency)}</td>
@@ -613,11 +666,11 @@
                 if (isProfessionalVet) {
                     usAidTbody.innerHTML = `
                         <tr>
-                            <td><strong>Direct Unsubsidized Loan — Professional Programme</strong><br><span class="info-text">Veterinary Medicine is treated as a professional programme for this estimate. For periods of enrollment beginning on or after July 1, 2026, the federal annual limit is $50,000 and the aggregate professional-student limit is $200,000, subject to eligibility, prior borrowing, Cost of Attendance, other financial assistance, UCD review, and any applicable federal transition rules. Grad PLUS Loans are generally unavailable to new borrowers under these rules.</span></td>
+                            <th scope="row"><strong>Direct Unsubsidized Loan — Professional Programme</strong><br><span class="info-text">Veterinary Medicine is treated as a professional programme for this estimate. For periods of enrollment beginning on or after July 1, 2026, the federal annual limit is $50,000 and the aggregate professional-student limit is $200,000, subject to eligibility, prior borrowing, Cost of Attendance, other financial assistance, UCD review, and any applicable federal transition rules. Grad PLUS Loans are generally unavailable to new borrowers under these rules.</span></th>
                             <td>${formatCurrency(CONFIG.federalLimitsUSD.professionalUnsub / usdRate, rate, currency)}</td>
                         </tr>
                         <tr class="subtotal-row">
-                            <td>Total Estimated Federal Loan Eligibility</td>
+                            <th scope="row">Total Estimated Federal Loan Eligibility</th>
                             <td>${formatCurrency(CONFIG.federalLimitsUSD.professionalUnsub / usdRate, rate, currency)}</td>
                         </tr>
                     `;
@@ -625,38 +678,38 @@
                     if (isDep) {
                         usAidTbody.innerHTML = `
                             <tr>
-                                <td><strong>Direct Subsidized Loan</strong><br><span class="info-text">The U.S. Department of Education pays the interest on a Direct Subsidized Loan while you're in school at least half-time.</span></td>
+                                <th scope="row"><strong>Direct Subsidized Loan</strong><br><span class="info-text">The U.S. Department of Education pays the interest on a Direct Subsidized Loan while you're in school at least half-time.</span></th>
                                 <td>${formatCurrency(CONFIG.federalLimitsUSD.ugDepSub / usdRate, rate, currency)}</td>
                             </tr>
                             <tr>
-                                <td><strong>Direct Unsubsidized Loan</strong><br><span class="info-text">You are responsible for paying the interest on a Direct Unsubsidized Loan during all periods.</span></td>
+                                <th scope="row"><strong>Direct Unsubsidized Loan</strong><br><span class="info-text">You are responsible for paying the interest on a Direct Unsubsidized Loan during all periods.</span></th>
                                 <td>${formatCurrency(CONFIG.federalLimitsUSD.ugDepUnsub / usdRate, rate, currency)}</td>
                             </tr>
                             <tr>
-                                <td><strong>Parent PLUS Loan</strong><br><span class="info-text">New federal rules cap Parent PLUS loans at $20,000 per academic year annually and $65,000 total (aggregate) per dependent student.</span></td>
+                                <th scope="row"><strong>Parent PLUS Loan</strong><br><span class="info-text">New federal rules cap Parent PLUS loans at $20,000 per academic year annually and $65,000 total (aggregate) per dependent student.</span></th>
                                 <td>${formatCurrency(CONFIG.federalLimitsUSD.ugDepPlus / usdRate, rate, currency)}</td>
                             </tr>
                             <tr class="subtotal-row">
-                                <td>Total Estimated Federal Loan Eligibility</td>
+                                <th scope="row">Total Estimated Federal Loan Eligibility</th>
                                 <td>${formatCurrency(CONFIG.federalLimitsUSD.ugDepTotal / usdRate, rate, currency)}</td>
                             </tr>
                         `;
                     } else {
                         usAidTbody.innerHTML = `
                             <tr>
-                                <td><strong>Direct Subsidized Loan</strong><br><span class="info-text">The U.S. Department of Education pays the interest on a Direct Subsidized Loan while you're in school at least half-time.</span></td>
+                                <th scope="row"><strong>Direct Subsidized Loan</strong><br><span class="info-text">The U.S. Department of Education pays the interest on a Direct Subsidized Loan while you're in school at least half-time.</span></th>
                                 <td>${formatCurrency(CONFIG.federalLimitsUSD.ugIndepSub / usdRate, rate, currency)}</td>
                             </tr>
                             <tr>
-                                <td><strong>Direct Unsubsidized Loan</strong><br><span class="info-text">You are responsible for paying the interest on a Direct Unsubsidized Loan during all periods.</span></td>
+                                <th scope="row"><strong>Direct Unsubsidized Loan</strong><br><span class="info-text">You are responsible for paying the interest on a Direct Unsubsidized Loan during all periods.</span></th>
                                 <td>${formatCurrency(CONFIG.federalLimitsUSD.ugIndepUnsub / usdRate, rate, currency)}</td>
                             </tr>
                             <tr>
-                                <td><strong>Parent PLUS Loan</strong></td>
-                                <td style="color:#888;">Not Eligible (Independent Status)</td>
+                                <th scope="row"><strong>Parent PLUS Loan</strong></th>
+                                <td style="color:#595959;">Not Eligible (Independent Status)</td>
                             </tr>
                             <tr class="subtotal-row">
-                                <td>Total Estimated Federal Loan Eligibility</td>
+                                <th scope="row">Total Estimated Federal Loan Eligibility</th>
                                 <td>${formatCurrency(CONFIG.federalLimitsUSD.ugIndepTotal / usdRate, rate, currency)}</td>
                             </tr>
                         `;
@@ -664,11 +717,11 @@
                 } else {
                     usAidTbody.innerHTML = `
                         <tr>
-                            <td><strong>Direct Unsubsidized Loan</strong><br><span class="info-text">You are responsible for paying the interest on a Direct Unsubsidized Loan during all periods. Grad PLUS Loans are no longer available under current federal regulations.</span></td>
+                            <th scope="row"><strong>Direct Unsubsidized Loan</strong><br><span class="info-text">You are responsible for paying the interest on a Direct Unsubsidized Loan during all periods. Grad PLUS Loans are no longer available under current federal regulations.</span></th>
                             <td>${formatCurrency(CONFIG.federalLimitsUSD.gradUnsub / usdRate, rate, currency)}</td>
                         </tr>
                         <tr class="subtotal-row">
-                            <td>Total Estimated Federal Loan Eligibility</td>
+                            <th scope="row">Total Estimated Federal Loan Eligibility</th>
                             <td>${formatCurrency(CONFIG.federalLimitsUSD.gradUnsub / usdRate, rate, currency)}</td>
                         </tr>
                     `;
@@ -682,6 +735,15 @@
             document.getElementById('printDisclaimerOther').classList.toggle('active', !isUS);
         }
 
+        function validateAmount(field) {
+            const error = document.getElementById(field.id + 'Error');
+            const invalid = field.value === '' || field.validity.badInput || !Number.isFinite(Number(field.value)) || Number(field.value) < 0;
+            error.textContent = invalid ? 'Enter a valid amount of zero or more.' : '';
+            error.hidden = !invalid;
+            field.setAttribute('aria-invalid', String(invalid));
+            return !invalid;
+        }
+
         // Add event listeners to update automatically
         document.querySelectorAll('input, select').forEach(element => {
             const handleUpdate = (e) => {
@@ -689,10 +751,15 @@
                 if (e.target.id === 'citizenship' && e.target.value === 'us') {
                     document.getElementById('currency').value = 'USD';
                 }
+                if (!['tuition', 'scholarships'].every(id => validateAmount(document.getElementById(id)))) {
+                    document.getElementById('updateStatus').textContent = 'Enter valid amounts of zero or more in the highlighted fields to update the estimate.';
+                    return;
+                }
                 renderTables();
+                const median = document.querySelector('#annual-summary-body .total-row td:nth-child(3)');
+                document.getElementById('updateStatus').textContent = 'Estimate updated. Median remaining costs: ' + (median ? median.textContent.trim().replace('(', ' (') : '') + '. View the cost tables for full details.';
             };
-            element.addEventListener('input', handleUpdate);
-            element.addEventListener('change', handleUpdate);
+            element.addEventListener(element.type === 'number' ? 'input' : 'change', handleUpdate);
         });
 
         // Initialize Data
