@@ -29,7 +29,8 @@
         .btn-primary:hover { background: #002244; }
         
         /* New 2-Column Layout */
-        .main-layout { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; margin-bottom: 30px; }
+        .main-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 30px; }
+        .main-layout > * { min-width: 0; }
         
         @media (min-width: 992px) {
             .main-layout { grid-template-columns: 380px 1fr; }
@@ -65,7 +66,7 @@
         .data-table .subtotal-row th { background: #f9f9f9; font-weight: bold; }
         .data-table .total-row th { background: var(--ucd-blue); color: var(--ucd-gold); font-weight: bold; }
         .data-table .section-header th { background: var(--ucd-light-blue); color: var(--ucd-blue); font-weight: bold; text-align: left; }
-        .table-scroll { max-width: 100%; overflow-x: auto; }
+        .table-scroll { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; }
         .table-scroll:focus { outline: 3px solid var(--ucd-blue); outline-offset: 2px; }
         .data-table { min-width: 600px; }
         .aid-table { min-width: 500px; }
@@ -97,6 +98,15 @@
 
         @media (max-width: 768px) {
             .data-table th, .data-table td { padding: 8px; font-size: 0.85em; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .container { padding: 12px; }
+            .intro-text, .left-panel { padding: 12px; }
+            #usAidSection { padding: 12px !important; }
+            .data-table, .aid-table { min-width: 0; width: 100%; table-layout: fixed; }
+            .data-table th, .data-table td { padding: 4px; overflow-wrap: anywhere; }
         }
 
         @media print {
